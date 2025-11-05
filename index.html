@@ -1,0 +1,913 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Arduino - Modelos e Shields</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        .fade-in {
+            animation: fadeIn 0.5s ease-in;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body class="bg-gradient-to-br from-blue-900 via-blue-800 to-indigo-900 min-h-screen">
+    <!-- Header -->
+    <header class="bg-white/10 backdrop-blur-md shadow-lg sticky top-0 z-50">
+        <div class="container mx-auto px-4 py-4">
+            <div class="flex justify-between items-center">
+                <div class="flex items-center space-x-3">
+                    <svg class="w-10 h-10 text-green-400" fill="currentColor" viewBox="0 0 24 24">
+                        <path d="M12 2L2 7v10l10 5 10-5V7L12 2zm0 2.18l8 4v8.36l-8 4-8-4V8.18l8-4z"/>
+                        <path d="M12 6L6 9v6l6 3 6-3V9l-6-3zm0 2.18l4 2v3.64l-4 2-4-2v-3.64l4-2z"/>
+                    </svg>
+                    <h1 class="text-2xl font-bold text-white" data-i18n="title">Arduino - Modelos e Shields</h1>
+                </div>
+                <div class="flex items-center space-x-2">
+                    <button id="lang-pt" class="px-4 py-2 rounded-lg bg-blue-600 text-white hover:bg-blue-700 transition font-semibold">PT</button>
+                    <button id="lang-en" class="px-4 py-2 rounded-lg bg-gray-600 text-white hover:bg-gray-700 transition font-semibold">EN</button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="container mx-auto px-4 py-8">
+        <!-- Arduino Models Section -->
+        <section class="mb-12 fade-in">
+            <h2 class="text-3xl font-bold text-white mb-6 flex items-center">
+                <svg class="w-8 h-8 mr-3 text-green-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 3v2m6-2v2M9 19v2m6-2v2M5 9H3m2 6H3m18-6h-2m2 6h-2M7 19h10a2 2 0 002-2V7a2 2 0 00-2-2H7a2 2 0 00-2 2v10a2 2 0 002 2zM9 9h6v6H9V9z"/>
+                </svg>
+                <span data-i18n="models-title">Modelos Arduino</span>
+            </h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+                <!-- Arduino Uno -->
+                <div class="bg-white/10 backdrop-blur-md rounded-xl p-6 shadow-lg hover:bg-white/20 transition transform hover:scale-105">
+                    <div class="flex items-center justify-between mb-4">
+                        <h3 class="text-xl font-bold text-white">Arduino Uno</h3>
+                        <span class="text-xs bg-green-500 px-2 py-1 rounded text-white">R3</span>
+                    </div>
+                    <p class="text-gray-300 text-sm mb-2">ATmega328P</p>
+                    <ul class="text-gray-400 text-xs space-y-1">
+                        <li>• 14 Digital I/O</li>
+                        <li>• 6 Analog Inputs</li>
+                        <li>• 16 MHz Clock</li>
+                        <li>• 32 KB Flash</li>
+                    </ul>
+                </div>
+
+                <!-- Arduino Nano -->
+                <div class="bg-white/10 backdrop-blur-md rounded-xl p-6 shadow-lg hover:bg-white/20 transition transform hover:scale-105">
+                    <div class="flex items-center justify-between mb-4">
+                        <h3 class="text-xl font-bold text-white">Arduino Nano</h3>
+                        <span class="text-xs bg-green-500 px-2 py-1 rounded text-white">R3</span>
+                    </div>
+                    <p class="text-gray-300 text-sm mb-2">ATmega328P</p>
+                    <ul class="text-gray-400 text-xs space-y-1">
+                        <li>• 14 Digital I/O</li>
+                        <li>• 8 Analog Inputs</li>
+                        <li>• Mini USB</li>
+                        <li>• Compact Form</li>
+                    </ul>
+                </div>
+
+                <!-- Arduino Mega 2560 -->
+                <div class="bg-white/10 backdrop-blur-md rounded-xl p-6 shadow-lg hover:bg-white/20 transition transform hover:scale-105">
+                    <div class="flex items-center justify-between mb-4">
+                        <h3 class="text-xl font-bold text-white">Arduino Mega 2560</h3>
+                        <span class="text-xs bg-green-500 px-2 py-1 rounded text-white">R3</span>
+                    </div>
+                    <p class="text-gray-300 text-sm mb-2">ATmega2560</p>
+                    <ul class="text-gray-400 text-xs space-y-1">
+                        <li>• 54 Digital I/O</li>
+                        <li>• 16 Analog Inputs</li>
+                        <li>• 256 KB Flash</li>
+                        <li>• 16 MHz Clock</li>
+                    </ul>
+                </div>
+
+                <!-- Arduino Leonardo -->
+                <div class="bg-white/10 backdrop-blur-md rounded-xl p-6 shadow-lg hover:bg-white/20 transition transform hover:scale-105">
+                    <div class="flex items-center justify-between mb-4">
+                        <h3 class="text-xl font-bold text-white">Arduino Leonardo</h3>
+                        <span class="text-xs bg-blue-500 px-2 py-1 rounded text-white">USB</span>
+                    </div>
+                    <p class="text-gray-300 text-sm mb-2">ATmega32U4</p>
+                    <ul class="text-gray-400 text-xs space-y-1">
+                        <li>• 20 Digital I/O</li>
+                        <li>• 12 Analog Inputs</li>
+                        <li>• Native USB</li>
+                        <li>• HID Support</li>
+                    </ul>
+                </div>
+
+                <!-- Arduino Micro -->
+                <div class="bg-white/10 backdrop-blur-md rounded-xl p-6 shadow-lg hover:bg-white/20 transition transform hover:scale-105">
+                    <div class="flex items-center justify-between mb-4">
+                        <h3 class="text-xl font-bold text-white">Arduino Micro</h3>
+                        <span class="text-xs bg-blue-500 px-2 py-1 rounded text-white">USB</span>
+                    </div>
+                    <p class="text-gray-300 text-sm mb-2">ATmega32U4</p>
+                    <ul class="text-gray-400 text-xs space-y-1">
+                        <li>• 20 Digital I/O</li>
+                        <li>• 12 Analog Inputs</li>
+                        <li>• Compact Form</li>
+                        <li>• HID Support</li>
+                    </ul>
+                </div>
+
+                <!-- Arduino Due -->
+                <div class="bg-white/10 backdrop-blur-md rounded-xl p-6 shadow-lg hover:bg-white/20 transition transform hover:scale-105">
+                    <div class="flex items-center justify-between mb-4">
+                        <h3 class="text-xl font-bold text-white">Arduino Due</h3>
+                        <span class="text-xs bg-purple-500 px-2 py-1 rounded text-white">32-bit</span>
+                    </div>
+                    <p class="text-gray-300 text-sm mb-2">SAM3X8E</p>
+                    <ul class="text-gray-400 text-xs space-y-1">
+                        <li>• 54 Digital I/O</li>
+                        <li>• 12 Analog Inputs</li>
+                        <li>• 84 MHz Clock</li>
+                        <li>• 512 KB Flash</li>
+                    </ul>
+                </div>
+
+                <!-- Arduino Zero -->
+                <div class="bg-white/10 backdrop-blur-md rounded-xl p-6 shadow-lg hover:bg-white/20 transition transform hover:scale-105">
+                    <div class="flex items-center justify-between mb-4">
+                        <h3 class="text-xl font-bold text-white">Arduino Zero</h3>
+                        <span class="text-xs bg-purple-500 px-2 py-1 rounded text-white">32-bit</span>
+                    </div>
+                    <p class="text-gray-300 text-sm mb-2">ATSAMD21G18</p>
+                    <ul class="text-gray-400 text-xs space-y-1">
+                        <li>• 14 Digital I/O</li>
+                        <li>• 6 Analog Inputs</li>
+                        <li>• 48 MHz Clock</li>
+                        <li>• 256 KB Flash</li>
+                    </ul>
+                </div>
+
+                <!-- Arduino MKR WiFi 1010 -->
+                <div class="bg-white/10 backdrop-blur-md rounded-xl p-6 shadow-lg hover:bg-white/20 transition transform hover:scale-105">
+                    <div class="flex items-center justify-between mb-4">
+                        <h3 class="text-xl font-bold text-white">Arduino MKR WiFi 1010</h3>
+                        <span class="text-xs bg-yellow-500 px-2 py-1 rounded text-white">WiFi</span>
+                    </div>
+                    <p class="text-gray-300 text-sm mb-2">ATSAMD21G18</p>
+                    <ul class="text-gray-400 text-xs space-y-1">
+                        <li>• WiFi Connectivity</li>
+                        <li>• 14 Digital I/O</li>
+                        <li>• 7 Analog Inputs</li>
+                        <li>• Crypto Chip</li>
+                    </ul>
+                </div>
+
+                <!-- Arduino MKR1000 -->
+                <div class="bg-white/10 backdrop-blur-md rounded-xl p-6 shadow-lg hover:bg-white/20 transition transform hover:scale-105">
+                    <div class="flex items-center justify-between mb-4">
+                        <h3 class="text-xl font-bold text-white">Arduino MKR1000</h3>
+                        <span class="text-xs bg-yellow-500 px-2 py-1 rounded text-white">WiFi</span>
+                    </div>
+                    <p class="text-gray-300 text-sm mb-2">ATSAMD21G18</p>
+                    <ul class="text-gray-400 text-xs space-y-1">
+                        <li>• WiFi Connectivity</li>
+                        <li>• 8 Digital I/O</li>
+                        <li>• 7 Analog Inputs</li>
+                        <li>• Low Power</li>
+                    </ul>
+                </div>
+
+                <!-- Arduino Nano 33 IoT -->
+                <div class="bg-white/10 backdrop-blur-md rounded-xl p-6 shadow-lg hover:bg-white/20 transition transform hover:scale-105">
+                    <div class="flex items-center justify-between mb-4">
+                        <h3 class="text-xl font-bold text-white">Arduino Nano 33 IoT</h3>
+                        <span class="text-xs bg-yellow-500 px-2 py-1 rounded text-white">WiFi</span>
+                    </div>
+                    <p class="text-gray-300 text-sm mb-2">SAMD21 + ESP32</p>
+                    <ul class="text-gray-400 text-xs space-y-1">
+                        <li>• WiFi & Bluetooth</li>
+                        <li>• 14 Digital I/O</li>
+                        <li>• 8 Analog Inputs</li>
+                        <li>• IMU Sensor</li>
+                    </ul>
+                </div>
+
+                <!-- Arduino Nano 33 BLE -->
+                <div class="bg-white/10 backdrop-blur-md rounded-xl p-6 shadow-lg hover:bg-white/20 transition transform hover:scale-105">
+                    <div class="flex items-center justify-between mb-4">
+                        <h3 class="text-xl font-bold text-white">Arduino Nano 33 BLE</h3>
+                        <span class="text-xs bg-cyan-500 px-2 py-1 rounded text-white">Bluetooth</span>
+                    </div>
+                    <p class="text-gray-300 text-sm mb-2">nRF52840</p>
+                    <ul class="text-gray-400 text-xs space-y-1">
+                        <li>• Bluetooth 5.0</li>
+                        <li>• 14 Digital I/O</li>
+                        <li>• 8 Analog Inputs</li>
+                        <li>• 9-axis IMU</li>
+                    </ul>
+                </div>
+
+                <!-- Arduino Pro Mini -->
+                <div class="bg-white/10 backdrop-blur-md rounded-xl p-6 shadow-lg hover:bg-white/20 transition transform hover:scale-105">
+                    <div class="flex items-center justify-between mb-4">
+                        <h3 class="text-xl font-bold text-white">Arduino Pro Mini</h3>
+                        <span class="text-xs bg-red-500 px-2 py-1 rounded text-white">5V/3.3V</span>
+                    </div>
+                    <p class="text-gray-300 text-sm mb-2">ATmega328P</p>
+                    <ul class="text-gray-400 text-xs space-y-1">
+                        <li>• 14 Digital I/O</li>
+                        <li>• 8 Analog Inputs</li>
+                        <li>• Minimal Design</li>
+                        <li>• No USB</li>
+                    </ul>
+                </div>
+
+                <!-- Arduino LilyPad -->
+                <div class="bg-white/10 backdrop-blur-md rounded-xl p-6 shadow-lg hover:bg-white/20 transition transform hover:scale-105">
+                    <div class="flex items-center justify-between mb-4">
+                        <h3 class="text-xl font-bold text-white">Arduino LilyPad</h3>
+                        <span class="text-xs bg-pink-500 px-2 py-1 rounded text-white">Wearable</span>
+                    </div>
+                    <p class="text-gray-300 text-sm mb-2">ATmega328P</p>
+                    <ul class="text-gray-400 text-xs space-y-1">
+                        <li>• Wearable Projects</li>
+                        <li>• 14 Digital I/O</li>
+                        <li>• 6 Analog Inputs</li>
+                        <li>• Sewable Design</li>
+                    </ul>
+                </div>
+
+                <!-- Arduino Yun -->
+                <div class="bg-white/10 backdrop-blur-md rounded-xl p-6 shadow-lg hover:bg-white/20 transition transform hover:scale-105">
+                    <div class="flex items-center justify-between mb-4">
+                        <h3 class="text-xl font-bold text-white">Arduino Yun</h3>
+                        <span class="text-xs bg-yellow-500 px-2 py-1 rounded text-white">Linux</span>
+                    </div>
+                    <p class="text-gray-300 text-sm mb-2">ATmega32U4 + Linux</p>
+                    <ul class="text-gray-400 text-xs space-y-1">
+                        <li>• WiFi & Ethernet</li>
+                        <li>• Linux OS</li>
+                        <li>• 20 Digital I/O</li>
+                        <li>• 12 Analog Inputs</li>
+                    </ul>
+                </div>
+
+                <!-- Arduino Esplora -->
+                <div class="bg-white/10 backdrop-blur-md rounded-xl p-6 shadow-lg hover:bg-white/20 transition transform hover:scale-105">
+                    <div class="flex items-center justify-between mb-4">
+                        <h3 class="text-xl font-bold text-white">Arduino Esplora</h3>
+                        <span class="text-xs bg-orange-500 px-2 py-1 rounded text-white">Gamepad</span>
+                    </div>
+                    <p class="text-gray-300 text-sm mb-2">ATmega32U4</p>
+                    <ul class="text-gray-400 text-xs space-y-1">
+                        <li>• Built-in Controls</li>
+                        <li>• Joystick</li>
+                        <li>• Buttons & Sensors</li>
+                        <li>• Game Controller</li>
+                    </ul>
+                </div>
+
+                <!-- Arduino Gemma -->
+                <div class="bg-white/10 backdrop-blur-md rounded-xl p-6 shadow-lg hover:bg-white/20 transition transform hover:scale-105">
+                    <div class="flex items-center justify-between mb-4">
+                        <h3 class="text-xl font-bold text-white">Arduino Gemma</h3>
+                        <span class="text-xs bg-pink-500 px-2 py-1 rounded text-white">Wearable</span>
+                    </div>
+                    <p class="text-gray-300 text-sm mb-2">ATtiny85</p>
+                    <ul class="text-gray-400 text-xs space-y-1">
+                        <li>• 3 Digital I/O</li>
+                        <li>• 1 Analog Input</li>
+                        <li>• Tiny Form</li>
+                        <li>• USB Charging</li>
+                    </ul>
+                </div>
+
+                <!-- Arduino Pro -->
+                <div class="bg-white/10 backdrop-blur-md rounded-xl p-6 shadow-lg hover:bg-white/20 transition transform hover:scale-105">
+                    <div class="flex items-center justify-between mb-4">
+                        <h3 class="text-xl font-bold text-white">Arduino Pro</h3>
+                        <span class="text-xs bg-red-500 px-2 py-1 rounded text-white">5V/3.3V</span>
+                    </div>
+                    <p class="text-gray-300 text-sm mb-2">ATmega168/328</p>
+                    <ul class="text-gray-400 text-xs space-y-1">
+                        <li>• 14 Digital I/O</li>
+                        <li>• 6 Analog Inputs</li>
+                        <li>• No USB</li>
+                        <li>• Professional Use</li>
+                    </ul>
+                </div>
+
+                <!-- Arduino Mini -->
+                <div class="bg-white/10 backdrop-blur-md rounded-xl p-6 shadow-lg hover:bg-white/20 transition transform hover:scale-105">
+                    <div class="flex items-center justify-between mb-4">
+                        <h3 class="text-xl font-bold text-white">Arduino Mini</h3>
+                        <span class="text-xs bg-red-500 px-2 py-1 rounded text-white">5V</span>
+                    </div>
+                    <p class="text-gray-300 text-sm mb-2">ATmega168</p>
+                    <ul class="text-gray-400 text-xs space-y-1">
+                        <li>• 14 Digital I/O</li>
+                        <li>• 8 Analog Inputs</li>
+                        <li>• Very Compact</li>
+                        <li>• Surface Mount</li>
+                    </ul>
+                </div>
+
+                <!-- Arduino Ethernet -->
+                <div class="bg-white/10 backdrop-blur-md rounded-xl p-6 shadow-lg hover:bg-white/20 transition transform hover:scale-105">
+                    <div class="flex items-center justify-between mb-4">
+                        <h3 class="text-xl font-bold text-white">Arduino Ethernet</h3>
+                        <span class="text-xs bg-yellow-500 px-2 py-1 rounded text-white">Network</span>
+                    </div>
+                    <p class="text-gray-300 text-sm mb-2">ATmega328</p>
+                    <ul class="text-gray-400 text-xs space-y-1">
+                        <li>• Ethernet Port</li>
+                        <li>• 14 Digital I/O</li>
+                        <li>• 6 Analog Inputs</li>
+                        <li>• PoE Compatible</li>
+                    </ul>
+                </div>
+
+                <!-- Arduino Fio -->
+                <div class="bg-white/10 backdrop-blur-md rounded-xl p-6 shadow-lg hover:bg-white/20 transition transform hover:scale-105">
+                    <div class="flex items-center justify-between mb-4">
+                        <h3 class="text-xl font-bold text-white">Arduino Fio</h3>
+                        <span class="text-xs bg-cyan-500 px-2 py-1 rounded text-white">Wireless</span>
+                    </div>
+                    <p class="text-gray-300 text-sm mb-2">ATmega328P</p>
+                    <ul class="text-gray-400 text-xs space-y-1">
+                        <li>• XBee Socket</li>
+                        <li>• LiPo Charger</li>
+                        <li>• 14 Digital I/O</li>
+                        <li>• 8 Analog Inputs</li>
+                    </ul>
+                </div>
+
+                <!-- Arduino MKR WAN 1300 -->
+                <div class="bg-white/10 backdrop-blur-md rounded-xl p-6 shadow-lg hover:bg-white/20 transition transform hover:scale-105">
+                    <div class="flex items-center justify-between mb-4">
+                        <h3 class="text-xl font-bold text-white">Arduino MKR WAN 1300</h3>
+                        <span class="text-xs bg-cyan-500 px-2 py-1 rounded text-white">LoRa</span>
+                    </div>
+                    <p class="text-gray-300 text-sm mb-2">ATSAMD21 + LoRa</p>
+                    <ul class="text-gray-400 text-xs space-y-1">
+                        <li>• LoRa Connectivity</li>
+                        <li>• Long Range</li>
+                        <li>• 8 Digital I/O</li>
+                        <li>• Low Power</li>
+                    </ul>
+                </div>
+
+                <!-- Arduino MKR GSM 1400 -->
+                <div class="bg-white/10 backdrop-blur-md rounded-xl p-6 shadow-lg hover:bg-white/20 transition transform hover:scale-105">
+                    <div class="flex items-center justify-between mb-4">
+                        <h3 class="text-xl font-bold text-white">Arduino MKR GSM 1400</h3>
+                        <span class="text-xs bg-green-600 px-2 py-1 rounded text-white">GSM</span>
+                    </div>
+                    <p class="text-gray-300 text-sm mb-2">ATSAMD21 + GSM</p>
+                    <ul class="text-gray-400 text-xs space-y-1">
+                        <li>• GSM Connectivity</li>
+                        <li>• 2G/3G Support</li>
+                        <li>• 8 Digital I/O</li>
+                        <li>• GPS Module</li>
+                    </ul>
+                </div>
+
+                <!-- Arduino MKR NB 1500 -->
+                <div class="bg-white/10 backdrop-blur-md rounded-xl p-6 shadow-lg hover:bg-white/20 transition transform hover:scale-105">
+                    <div class="flex items-center justify-between mb-4">
+                        <h3 class="text-xl font-bold text-white">Arduino MKR NB 1500</h3>
+                        <span class="text-xs bg-green-600 px-2 py-1 rounded text-white">NB-IoT</span>
+                    </div>
+                    <p class="text-gray-300 text-sm mb-2">ATSAMD21 + NB-IoT</p>
+                    <ul class="text-gray-400 text-xs space-y-1">
+                        <li>• NB-IoT Connectivity</li>
+                        <li>• Low Power</li>
+                        <li>• 8 Digital I/O</li>
+                        <li>• IoT Ready</li>
+                    </ul>
+                </div>
+
+                <!-- Arduino Portenta H7 -->
+                <div class="bg-white/10 backdrop-blur-md rounded-xl p-6 shadow-lg hover:bg-white/20 transition transform hover:scale-105">
+                    <div class="flex items-center justify-between mb-4">
+                        <h3 class="text-xl font-bold text-white">Arduino Portenta H7</h3>
+                        <span class="text-xs bg-purple-500 px-2 py-1 rounded text-white">Pro</span>
+                    </div>
+                    <p class="text-gray-300 text-sm mb-2">STM32H747XI</p>
+                    <ul class="text-gray-400 text-xs space-y-1">
+                        <li>• Dual Core (480MHz)</li>
+                        <li>• 8 MB Flash</li>
+                        <li>• 2 MB RAM</li>
+                        <li>• High Performance</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- Arduino Shields Section -->
+        <section class="mb-12 fade-in">
+            <h2 class="text-3xl font-bold text-white mb-6 flex items-center">
+                <svg class="w-8 h-8 mr-3 text-green-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/>
+                </svg>
+                <span data-i18n="shields-title">Shields Arduino</span>
+            </h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+                <!-- Ethernet Shield -->
+                <div class="bg-white/10 backdrop-blur-md rounded-xl p-6 shadow-lg hover:bg-white/20 transition transform hover:scale-105">
+                    <div class="flex items-center justify-between mb-4">
+                        <h3 class="text-xl font-bold text-white">Ethernet Shield</h3>
+                        <span class="text-xs bg-yellow-500 px-2 py-1 rounded text-white">Network</span>
+                    </div>
+                    <p class="text-gray-300 text-sm mb-2">W5100</p>
+                    <ul class="text-gray-400 text-xs space-y-1">
+                        <li>• Ethernet Connection</li>
+                        <li>• SD Card Slot</li>
+                        <li>• TCP/IP Stack</li>
+                        <li>• PoE Compatible</li>
+                    </ul>
+                </div>
+
+                <!-- WiFi Shield -->
+                <div class="bg-white/10 backdrop-blur-md rounded-xl p-6 shadow-lg hover:bg-white/20 transition transform hover:scale-105">
+                    <div class="flex items-center justify-between mb-4">
+                        <h3 class="text-xl font-bold text-white">WiFi Shield</h3>
+                        <span class="text-xs bg-yellow-500 px-2 py-1 rounded text-white">Wireless</span>
+                    </div>
+                    <p class="text-gray-300 text-sm mb-2">ESP8266</p>
+                    <ul class="text-gray-400 text-xs space-y-1">
+                        <li>• WiFi 802.11 b/g/n</li>
+                        <li>• SD Card Slot</li>
+                        <li>• TCP/IP Stack</li>
+                        <li>• Web Server</li>
+                    </ul>
+                </div>
+
+                <!-- Motor Shield -->
+                <div class="bg-white/10 backdrop-blur-md rounded-xl p-6 shadow-lg hover:bg-white/20 transition transform hover:scale-105">
+                    <div class="flex items-center justify-between mb-4">
+                        <h3 class="text-xl font-bold text-white">Motor Shield</h3>
+                        <span class="text-xs bg-red-500 px-2 py-1 rounded text-white">Control</span>
+                    </div>
+                    <p class="text-gray-300 text-sm mb-2">L298</p>
+                    <ul class="text-gray-400 text-xs space-y-1">
+                        <li>• 2 DC Motors</li>
+                        <li>• Stepper Motor</li>
+                        <li>• 2A per Channel</li>
+                        <li>• PWM Control</li>
+                    </ul>
+                </div>
+
+                <!-- LCD Shield -->
+                <div class="bg-white/10 backdrop-blur-md rounded-xl p-6 shadow-lg hover:bg-white/20 transition transform hover:scale-105">
+                    <div class="flex items-center justify-between mb-4">
+                        <h3 class="text-xl font-bold text-white">LCD Shield</h3>
+                        <span class="text-xs bg-blue-500 px-2 py-1 rounded text-white">Display</span>
+                    </div>
+                    <p class="text-gray-300 text-sm mb-2">16x2 LCD</p>
+                    <ul class="text-gray-400 text-xs space-y-1">
+                        <li>• 16x2 Character LCD</li>
+                        <li>• 5 Buttons</li>
+                        <li>• I2C Interface</li>
+                        <li>• Backlight</li>
+                    </ul>
+                </div>
+
+                <!-- Proto Shield -->
+                <div class="bg-white/10 backdrop-blur-md rounded-xl p-6 shadow-lg hover:bg-white/20 transition transform hover:scale-105">
+                    <div class="flex items-center justify-between mb-4">
+                        <h3 class="text-xl font-bold text-white">Proto Shield</h3>
+                        <span class="text-xs bg-gray-500 px-2 py-1 rounded text-white">Prototype</span>
+                    </div>
+                    <p class="text-gray-300 text-sm mb-2">Breadboard</p>
+                    <ul class="text-gray-400 text-xs space-y-1">
+                        <li>• Solderless Breadboard</li>
+                        <li>• Custom Circuits</li>
+                        <li>• Power Rails</li>
+                        <li>• Mounting Holes</li>
+                    </ul>
+                </div>
+
+                <!-- Relay Shield -->
+                <div class="bg-white/10 backdrop-blur-md rounded-xl p-6 shadow-lg hover:bg-white/20 transition transform hover:scale-105">
+                    <div class="flex items-center justify-between mb-4">
+                        <h3 class="text-xl font-bold text-white">Relay Shield</h3>
+                        <span class="text-xs bg-red-500 px-2 py-1 rounded text-white">Control</span>
+                    </div>
+                    <p class="text-gray-300 text-sm mb-2">4 Channel</p>
+                    <ul class="text-gray-400 text-xs space-y-1">
+                        <li>• 4 Relays</li>
+                        <li>• 10A per Relay</li>
+                        <li>• AC/DC Switching</li>
+                        <li>• LED Indicators</li>
+                    </ul>
+                </div>
+
+                <!-- Data Logging Shield -->
+                <div class="bg-white/10 backdrop-blur-md rounded-xl p-6 shadow-lg hover:bg-white/20 transition transform hover:scale-105">
+                    <div class="flex items-center justify-between mb-4">
+                        <h3 class="text-xl font-bold text-white">Data Logging Shield</h3>
+                        <span class="text-xs bg-green-500 px-2 py-1 rounded text-white">Storage</span>
+                    </div>
+                    <p class="text-gray-300 text-sm mb-2">SD Card</p>
+                    <ul class="text-gray-400 text-xs space-y-1">
+                        <li>• SD Card Slot</li>
+                        <li>• RTC Clock</li>
+                        <li>• Battery Backup</li>
+                        <li>• Data Logging</li>
+                    </ul>
+                </div>
+
+                <!-- GPRS Shield -->
+                <div class="bg-white/10 backdrop-blur-md rounded-xl p-6 shadow-lg hover:bg-white/20 transition transform hover:scale-105">
+                    <div class="flex items-center justify-between mb-4">
+                        <h3 class="text-xl font-bold text-white">GPRS Shield</h3>
+                        <span class="text-xs bg-green-600 px-2 py-1 rounded text-white">GSM</span>
+                    </div>
+                    <p class="text-gray-300 text-sm mb-2">SIM900</p>
+                    <ul class="text-gray-400 text-xs space-y-1">
+                        <li>• GSM/GPRS</li>
+                        <li>• SMS Support</li>
+                        <li>• Voice Calls</li>
+                        <li>• GPS Module</li>
+                    </ul>
+                </div>
+
+                <!-- Bluetooth Shield -->
+                <div class="bg-white/10 backdrop-blur-md rounded-xl p-6 shadow-lg hover:bg-white/20 transition transform hover:scale-105">
+                    <div class="flex items-center justify-between mb-4">
+                        <h3 class="text-xl font-bold text-white">Bluetooth Shield</h3>
+                        <span class="text-xs bg-cyan-500 px-2 py-1 rounded text-white">Wireless</span>
+                    </div>
+                    <p class="text-gray-300 text-sm mb-2">HC-05/HC-06</p>
+                    <ul class="text-gray-400 text-xs space-y-1">
+                        <li>• Bluetooth 2.0</li>
+                        <li>• Serial Communication</li>
+                        <li>• Easy Pairing</li>
+                        <li>• Low Power</li>
+                    </ul>
+                </div>
+
+                <!-- XBee Shield -->
+                <div class="bg-white/10 backdrop-blur-md rounded-xl p-6 shadow-lg hover:bg-white/20 transition transform hover:scale-105">
+                    <div class="flex items-center justify-between mb-4">
+                        <h3 class="text-xl font-bold text-white">XBee Shield</h3>
+                        <span class="text-xs bg-cyan-500 px-2 py-1 rounded text-white">ZigBee</span>
+                    </div>
+                    <p class="text-gray-300 text-sm mb-2">ZigBee Module</p>
+                    <ul class="text-gray-400 text-xs space-y-1">
+                        <li>• ZigBee Protocol</li>
+                        <li>• Mesh Network</li>
+                        <li>• Long Range</li>
+                        <li>• Low Power</li>
+                    </ul>
+                </div>
+
+                <!-- TFT LCD Shield -->
+                <div class="bg-white/10 backdrop-blur-md rounded-xl p-6 shadow-lg hover:bg-white/20 transition transform hover:scale-105">
+                    <div class="flex items-center justify-between mb-4">
+                        <h3 class="text-xl font-bold text-white">TFT LCD Shield</h3>
+                        <span class="text-xs bg-blue-500 px-2 py-1 rounded text-white">Display</span>
+                    </div>
+                    <p class="text-gray-300 text-sm mb-2">2.8" TFT</p>
+                    <ul class="text-gray-400 text-xs space-y-1">
+                        <li>• 2.8" Touchscreen</li>
+                        <li>• 320x240 Resolution</li>
+                        <li>• SD Card Slot</li>
+                        <li>• Color Display</li>
+                    </ul>
+                </div>
+
+                <!-- CAN-BUS Shield -->
+                <div class="bg-white/10 backdrop-blur-md rounded-xl p-6 shadow-lg hover:bg-white/20 transition transform hover:scale-105">
+                    <div class="flex items-center justify-between mb-4">
+                        <h3 class="text-xl font-bold text-white">CAN-BUS Shield</h3>
+                        <span class="text-xs bg-orange-500 px-2 py-1 rounded text-white">CAN</span>
+                    </div>
+                    <p class="text-gray-300 text-sm mb-2">MCP2515</p>
+                    <ul class="text-gray-400 text-xs space-y-1">
+                        <li>• CAN 2.0 Protocol</li>
+                        <li>• 1 Mbps Speed</li>
+                        <li>• Automotive Use</li>
+                        <li>• SPI Interface</li>
+                    </ul>
+                </div>
+
+                <!-- MP3 Player Shield -->
+                <div class="bg-white/10 backdrop-blur-md rounded-xl p-6 shadow-lg hover:bg-white/20 transition transform hover:scale-105">
+                    <div class="flex items-center justify-between mb-4">
+                        <h3 class="text-xl font-bold text-white">MP3 Player Shield</h3>
+                        <span class="text-xs bg-purple-500 px-2 py-1 rounded text-white">Audio</span>
+                    </div>
+                    <p class="text-gray-300 text-sm mb-2">VS1053</p>
+                    <ul class="text-gray-400 text-xs space-y-1">
+                        <li>• MP3 Decoder</li>
+                        <li>• SD Card Support</li>
+                        <li>• Audio Output</li>
+                        <li>• Recording</li>
+                    </ul>
+                </div>
+
+                <!-- Joystick Shield -->
+                <div class="bg-white/10 backdrop-blur-md rounded-xl p-6 shadow-lg hover:bg-white/20 transition transform hover:scale-105">
+                    <div class="flex items-center justify-between mb-4">
+                        <h3 class="text-xl font-bold text-white">Joystick Shield</h3>
+                        <span class="text-xs bg-orange-500 px-2 py-1 rounded text-white">Input</span>
+                    </div>
+                    <p class="text-gray-300 text-sm mb-2">Game Controller</p>
+                    <ul class="text-gray-400 text-xs space-y-1">
+                        <li>• 2-axis Joystick</li>
+                        <li>• 5 Buttons</li>
+                        <li>• Game Control</li>
+                        <li>• Easy Interface</li>
+                    </ul>
+                </div>
+
+                <!-- GPS Shield -->
+                <div class="bg-white/10 backdrop-blur-md rounded-xl p-6 shadow-lg hover:bg-white/20 transition transform hover:scale-105">
+                    <div class="flex items-center justify-between mb-4">
+                        <h3 class="text-xl font-bold text-white">GPS Shield</h3>
+                        <span class="text-xs bg-green-600 px-2 py-1 rounded text-white">Navigation</span>
+                    </div>
+                    <p class="text-gray-300 text-sm mb-2">NEO-6M</p>
+                    <ul class="text-gray-400 text-xs space-y-1">
+                        <li>• GPS Module</li>
+                        <li>• Position Tracking</li>
+                        <li>• Serial Interface</li>
+                        <li>• SD Card Slot</li>
+                    </ul>
+                </div>
+
+                <!-- SD Card Shield -->
+                <div class="bg-white/10 backdrop-blur-md rounded-xl p-6 shadow-lg hover:bg-white/20 transition transform hover:scale-105">
+                    <div class="flex items-center justify-between mb-4">
+                        <h3 class="text-xl font-bold text-white">SD Card Shield</h3>
+                        <span class="text-xs bg-green-500 px-2 py-1 rounded text-white">Storage</span>
+                    </div>
+                    <p class="text-gray-300 text-sm mb-2">SD/MicroSD</p>
+                    <ul class="text-gray-400 text-xs space-y-1">
+                        <li>• SD Card Slot</li>
+                        <li>• FAT32 Support</li>
+                        <li>• SPI Interface</li>
+                        <li>• Data Storage</li>
+                    </ul>
+                </div>
+
+                <!-- RFID Shield -->
+                <div class="bg-white/10 backdrop-blur-md rounded-xl p-6 shadow-lg hover:bg-white/20 transition transform hover:scale-105">
+                    <div class="flex items-center justify-between mb-4">
+                        <h3 class="text-xl font-bold text-white">RFID Shield</h3>
+                        <span class="text-xs bg-indigo-500 px-2 py-1 rounded text-white">RFID</span>
+                    </div>
+                    <p class="text-gray-300 text-sm mb-2">RC522</p>
+                    <ul class="text-gray-400 text-xs space-y-1">
+                        <li>• 13.56 MHz</li>
+                        <li>• Card Reading</li>
+                        <li>• SPI Interface</li>
+                        <li>• NFC Compatible</li>
+                    </ul>
+                </div>
+
+                <!-- 3G Shield -->
+                <div class="bg-white/10 backdrop-blur-md rounded-xl p-6 shadow-lg hover:bg-white/20 transition transform hover:scale-105">
+                    <div class="flex items-center justify-between mb-4">
+                        <h3 class="text-xl font-bold text-white">3G Shield</h3>
+                        <span class="text-xs bg-green-600 px-2 py-1 rounded text-white">3G</span>
+                    </div>
+                    <p class="text-gray-300 text-sm mb-2">SIM5320</p>
+                    <ul class="text-gray-400 text-xs space-y-1">
+                        <li>• 3G Connectivity</li>
+                        <li>• Voice & Data</li>
+                        <li>• GPS Support</li>
+                        <li>• SMS Support</li>
+                    </ul>
+                </div>
+
+                <!-- 4G Shield -->
+                <div class="bg-white/10 backdrop-blur-md rounded-xl p-6 shadow-lg hover:bg-white/20 transition transform hover:scale-105">
+                    <div class="flex items-center justify-between mb-4">
+                        <h3 class="text-xl font-bold text-white">4G Shield</h3>
+                        <span class="text-xs bg-green-600 px-2 py-1 rounded text-white">4G</span>
+                    </div>
+                    <p class="text-gray-300 text-sm mb-2">SIM7600</p>
+                    <ul class="text-gray-400 text-xs space-y-1">
+                        <li>• 4G LTE</li>
+                        <li>• High Speed Data</li>
+                        <li>• GPS Support</li>
+                        <li>• Voice Calls</li>
+                    </ul>
+                </div>
+
+                <!-- Stepper Motor Shield -->
+                <div class="bg-white/10 backdrop-blur-md rounded-xl p-6 shadow-lg hover:bg-white/20 transition transform hover:scale-105">
+                    <div class="flex items-center justify-between mb-4">
+                        <h3 class="text-xl font-bold text-white">Stepper Motor Shield</h3>
+                        <span class="text-xs bg-red-500 px-2 py-1 rounded text-white">Control</span>
+                    </div>
+                    <p class="text-gray-300 text-sm mb-2">A4988</p>
+                    <ul class="text-gray-400 text-xs space-y-1">
+                        <li>• 2 Stepper Motors</li>
+                        <li>• Microstepping</li>
+                        <li>• 2A per Motor</li>
+                        <li>• Precise Control</li>
+                    </ul>
+                </div>
+
+                <!-- Servo Shield -->
+                <div class="bg-white/10 backdrop-blur-md rounded-xl p-6 shadow-lg hover:bg-white/20 transition transform hover:scale-105">
+                    <div class="flex items-center justify-between mb-4">
+                        <h3 class="text-xl font-bold text-white">Servo Shield</h3>
+                        <span class="text-xs bg-red-500 px-2 py-1 rounded text-white">Control</span>
+                    </div>
+                    <p class="text-gray-300 text-sm mb-2">16 Channel</p>
+                    <ul class="text-gray-400 text-xs space-y-1">
+                        <li>• 16 Servo Channels</li>
+                        <li>• PWM Control</li>
+                        <li>• I2C Interface</li>
+                        <li>• Simultaneous Control</li>
+                    </ul>
+                </div>
+
+                <!-- Capacitive Touch Shield -->
+                <div class="bg-white/10 backdrop-blur-md rounded-xl p-6 shadow-lg hover:bg-white/20 transition transform hover:scale-105">
+                    <div class="flex items-center justify-between mb-4">
+                        <h3 class="text-xl font-bold text-white">Capacitive Touch Shield</h3>
+                        <span class="text-xs bg-pink-500 px-2 py-1 rounded text-white">Touch</span>
+                    </div>
+                    <p class="text-gray-300 text-sm mb-2">MPR121</p>
+                    <ul class="text-gray-400 text-xs space-y-1">
+                        <li>• 12 Touch Channels</li>
+                        <li>• Proximity Detection</li>
+                        <li>• I2C Interface</li>
+                        <li>• Configurable</li>
+                    </ul>
+                </div>
+
+                <!-- 7-Segment Shield -->
+                <div class="bg-white/10 backdrop-blur-md rounded-xl p-6 shadow-lg hover:bg-white/20 transition transform hover:scale-105">
+                    <div class="flex items-center justify-between mb-4">
+                        <h3 class="text-xl font-bold text-white">7-Segment Shield</h3>
+                        <span class="text-xs bg-blue-500 px-2 py-1 rounded text-white">Display</span>
+                    </div>
+                    <p class="text-gray-300 text-sm mb-2">4 Digits</p>
+                    <ul class="text-gray-400 text-xs space-y-1">
+                        <li>• 4-Digit Display</li>
+                        <li>• Bright LEDs</li>
+                        <li>• Easy Control</li>
+                        <li>• Numbers Only</li>
+                    </ul>
+                </div>
+
+                <!-- LED Matrix Shield -->
+                <div class="bg-white/10 backdrop-blur-md rounded-xl p-6 shadow-lg hover:bg-white/20 transition transform hover:scale-105">
+                    <div class="flex items-center justify-between mb-4">
+                        <h3 class="text-xl font-bold text-white">LED Matrix Shield</h3>
+                        <span class="text-xs bg-blue-500 px-2 py-1 rounded text-white">Display</span>
+                    </div>
+                    <p class="text-gray-300 text-sm mb-2">8x8 Matrix</p>
+                    <ul class="text-gray-400 text-xs space-y-1">
+                        <li>• 8x8 LED Matrix</li>
+                        <li>• Graphics Display</li>
+                        <li>• SPI Interface</li>
+                        <li>• Animations</li>
+                    </ul>
+                </div>
+
+                <!-- OLED Shield -->
+                <div class="bg-white/10 backdrop-blur-md rounded-xl p-6 shadow-lg hover:bg-white/20 transition transform hover:scale-105">
+                    <div class="flex items-center justify-between mb-4">
+                        <h3 class="text-xl font-bold text-white">OLED Shield</h3>
+                        <span class="text-xs bg-blue-500 px-2 py-1 rounded text-white">Display</span>
+                    </div>
+                    <p class="text-gray-300 text-sm mb-2">128x64 OLED</p>
+                    <ul class="text-gray-400 text-xs space-y-1">
+                        <li>• 128x64 Display</li>
+                        <li>• Monochrome</li>
+                        <li>• I2C Interface</li>
+                        <li>• Low Power</li>
+                    </ul>
+                </div>
+
+                <!-- Color TFT Shield -->
+                <div class="bg-white/10 backdrop-blur-md rounded-xl p-6 shadow-lg hover:bg-white/20 transition transform hover:scale-105">
+                    <div class="flex items-center justify-between mb-4">
+                        <h3 class="text-xl font-bold text-white">Color TFT Shield</h3>
+                        <span class="text-xs bg-blue-500 px-2 py-1 rounded text-white">Display</span>
+                    </div>
+                    <p class="text-gray-300 text-sm mb-2">2.4" TFT</p>
+                    <ul class="text-gray-400 text-xs space-y-1">
+                        <li>• 2.4" Color TFT</li>
+                        <li>• 320x240 Resolution</li>
+                        <li>• Touch Screen</li>
+                        <li>• SD Card Slot</li>
+                    </ul>
+                </div>
+
+                <!-- Audio Shield -->
+                <div class="bg-white/10 backdrop-blur-md rounded-xl p-6 shadow-lg hover:bg-white/20 transition transform hover:scale-105">
+                    <div class="flex items-center justify-between mb-4">
+                        <h3 class="text-xl font-bold text-white">Audio Shield</h3>
+                        <span class="text-xs bg-purple-500 px-2 py-1 rounded text-white">Audio</span>
+                    </div>
+                    <p class="text-gray-300 text-sm mb-2">VS1053</p>
+                    <ul class="text-gray-400 text-xs space-y-1">
+                        <li>• Audio Playback</li>
+                        <li>• WAV/MP3 Support</li>
+                        <li>• Headphone Output</li>
+                        <li>• Recording</li>
+                    </ul>
+                </div>
+
+                <!-- Mux Shield -->
+                <div class="bg-white/10 backdrop-blur-md rounded-xl p-6 shadow-lg hover:bg-white/20 transition transform hover:scale-105">
+                    <div class="flex items-center justify-between mb-4">
+                        <h3 class="text-xl font-bold text-white">Mux Shield</h3>
+                        <span class="text-xs bg-gray-500 px-2 py-1 rounded text-white">I/O</span>
+                    </div>
+                    <p class="text-gray-300 text-sm mb-2">48 Channels</p>
+                    <ul class="text-gray-400 text-xs space-y-1">
+                        <li>• 48 I/O Channels</li>
+                        <li>• Multiplexer</li>
+                        <li>• Expand I/O</li>
+                        <li>• SPI Interface</li>
+                    </ul>
+                </div>
+
+                <!-- RS485 Shield -->
+                <div class="bg-white/10 backdrop-blur-md rounded-xl p-6 shadow-lg hover:bg-white/20 transition transform hover:scale-105">
+                    <div class="flex items-center justify-between mb-4">
+                        <h3 class="text-xl font-bold text-white">RS485 Shield</h3>
+                        <span class="text-xs bg-orange-500 px-2 py-1 rounded text-white">Serial</span>
+                    </div>
+                    <p class="text-gray-300 text-sm mb-2">MAX485</p>
+                    <ul class="text-gray-400 text-xs space-y-1">
+                        <li>• RS485 Protocol</li>
+                        <li>• Long Distance</li>
+                        <li>• Multi-drop Network</li>
+                        <li>• Industrial Use</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-black/20 backdrop-blur-md mt-12 py-6">
+        <div class="container mx-auto px-4 text-center text-gray-300">
+            <p data-i18n="footer">© 2024 Arduino - Todos os modelos e shields</p>
+        </div>
+    </footer>
+
+    <script>
+        // Language translations
+        const translations = {
+            pt: {
+                'title': 'Arduino - Modelos e Shields',
+                'models-title': 'Modelos Arduino',
+                'shields-title': 'Shields Arduino',
+                'footer': '© 2024 Arduino - Todos os modelos e shields'
+            },
+            en: {
+                'title': 'Arduino - Models and Shields',
+                'models-title': 'Arduino Models',
+                'shields-title': 'Arduino Shields',
+                'footer': '© 2024 Arduino - All models and shields'
+            }
+        };
+
+        // Current language
+        let currentLang = 'pt';
+
+        // Function to change language
+        function changeLanguage(lang) {
+            currentLang = lang;
+            document.querySelectorAll('[data-i18n]').forEach(element => {
+                const key = element.getAttribute('data-i18n');
+                if (translations[lang][key]) {
+                    element.textContent = translations[lang][key];
+                }
+            });
+
+            // Update button styles
+            document.getElementById('lang-pt').className = 
+                lang === 'pt' ? 'px-4 py-2 rounded-lg bg-blue-600 text-white hover:bg-blue-700 transition font-semibold' :
+                'px-4 py-2 rounded-lg bg-gray-600 text-white hover:bg-gray-700 transition font-semibold';
+            
+            document.getElementById('lang-en').className = 
+                lang === 'en' ? 'px-4 py-2 rounded-lg bg-blue-600 text-white hover:bg-blue-700 transition font-semibold' :
+                'px-4 py-2 rounded-lg bg-gray-600 text-white hover:bg-gray-700 transition font-semibold';
+        }
+
+        // Event listeners
+        document.getElementById('lang-pt').addEventListener('click', () => changeLanguage('pt'));
+        document.getElementById('lang-en').addEventListener('click', () => changeLanguage('en'));
+
+        // Initialize with Portuguese
+        changeLanguage('pt');
+    </script>
+</body>
+</html>
